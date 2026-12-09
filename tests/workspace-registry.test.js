@@ -59,7 +59,9 @@ console.log('PASS: migration idempotency, row/ID/key/schema collisions, formula/
 
 const mainHtml=require('node:child_process').execFileSync('git',['show','origin/main:index.html'],{encoding:'utf8'}),mainContext={};vm.runInNewContext(mainHtml.slice(mainHtml.indexOf('const MODULE_REGISTRY='),mainHtml.indexOf('const ICONS='))+';globalThis.apps=MODULE_REGISTRY',mainContext);assert.deepEqual(JSON.parse(JSON.stringify(context.apps.filter(app=>app.id!=="one-time-off"&&app.id!=="recruit"))),JSON.parse(JSON.stringify(mainContext.apps.filter(app=>app.id!=="one-time-off"&&app.id!=="recruit"))),'Original seven App registrations remain unchanged before and after activation');
 for(const {name} of baseline.protectedFunctions){const pattern=new RegExp('(?:async )?function '+name+'\\([^]*?(?=\\n(?:async )?function |\\nconst )');assert.equal(html.match(pattern)[0],mainHtml.match(pattern)[0],name+' exact latest-main parity');}
-assert.equal(fs.readFileSync('ava-admin-auth.js','utf8'),require('node:child_process').execFileSync('git',['show','origin/main:ava-admin-auth.js'],{encoding:'utf8'}),'Existing Admin contract implementation unchanged');
+const currentAdmin=fs.readFileSync('ava-admin-auth.js','utf8');
+const mainAdmin=require('node:child_process').execFileSync('git',['show','origin/main:ava-admin-auth.js'],{encoding:'utf8'});
+assert.equal(currentAdmin.replace('"critical-illness", "mpf"','"critical-illness"'),mainAdmin,'Existing Admin contract remains unchanged apart from MPF browser-context support');
 
 // Current production export is seven rows; the historical two-row fixture is
 // deliberately retained above for backwards-read compatibility only.
