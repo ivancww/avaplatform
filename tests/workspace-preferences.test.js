@@ -29,3 +29,11 @@ context.homepagePreference=AVAHomepage.normalizePreference({favoriteIds:['medica
 assert.equal(context.folderModules('area-4').some(app=>app.id==='medical'),true,'Disabled stale override and legacy folder cannot obscure official placement');
 context.homepagePreference.officialOverrides.medical.areaId='area-1';assert.equal(context.folderModules('area-1').some(app=>app.id==='medical'),true,'Enabled explicit placement wins');
 context.showToast=()=>{};context.resetWorkspacePlacement();assert.equal(context.folderModules('area-4').some(app=>app.id==='medical'),true);assert.equal(context.homepagePreference.officialOverrides.medical.title,'私人醫療');assert.equal(context.homepagePreference.officialOverrides.medical.order,12);assert.equal(context.homepagePreference.areaOverrides['area-1'],'私人分類');assert.deepEqual(context.homepagePreference.favoriteIds,['medical']);assert.equal(context.homepagePreference.folders[0].name,'舊資料夾');assert.equal(context.homepagePreference.personalCards[0].title,'草稿');
+
+// MPF defaults to the existing fund folder even before the cloud has a card.
+const mpf={id:'mpf',order:115};context.registeredModulesForSurface=()=>[...apps,mpf];
+context.officialHomepageDefault={...context.officialHomepageDefault,categories:[...context.officialHomepageDefault.categories,{id:'area-5',title:'基金 App',enabled:true}]};
+assert.equal(context.folderModules('area-5').filter(app=>app.id==='mpf').length,1);
+context.homepagePreference.officialOverrides.mpf={areaId:'area-1'};
+assert.equal(context.folderModules('area-1').filter(app=>app.id==='mpf').length,1,'Explicit user placement takes precedence');
+assert.equal(context.folderModules('area-5').some(app=>app.id==='mpf'),false,'Do not duplicate the App across folders');

@@ -22,6 +22,7 @@ function workspaceCategories(config=officialHomepageDefault){
 }
 const SAVING_PLAN_APP_IDS=new Set(["5pay","one-time-off"]);
 const RECRUITMENT_APP_IDS=new Set(["recruit"]);
+const FUND_APP_IDS=new Set(["mpf"]);
 function workspaceFolderLabel(category){
   const custom=homepagePreference.areaOverrides[category.id];
   if(category.id==="area-1"&&["工具","App"].includes(custom))return "儲蓄 App";
@@ -55,7 +56,7 @@ function moveFavorite(id,delta){const visible=favoriteIds(),from=visible.indexOf
 function workspaceButton(label,action,cls="secondary-button"){const button=document.createElement("button");button.type="button";button.className=cls;button.textContent=label;button.onclick=event=>{event.stopPropagation();action()};return button}
 function scrollWorkspace(id){document.getElementById(id)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});closeSidebar()}
 function workspaceAppCard(module,{favorite=false}={}){
-  const presentation=homepageState().official.find(card=>card.id===module.id);
+  const presentation=homepageState().official.find(card=>card.id===module.id)||BUNDLED_HOMEPAGE_DEFAULT.items.find(card=>card.id===module.id);
   const card=createModuleCard(module,false,presentation);card.classList.add("workspace-app-card");
   if(editMode){
     // The outer card is not an interactive button while it contains controls.
@@ -134,7 +135,7 @@ function folderModules(id){
     // Saving-plan presentation Apps belong in the savings folder even when a
     // legacy cloud config has no homepage_cards row for a newly added App.
     // User-chosen folder placement still takes precedence.
-    const assigned=enabled.has(override)?override:SAVING_PLAN_APP_IDS.has(app.id)?"area-1":RECRUITMENT_APP_IDS.has(app.id)?"area-7":official?.areaId;
+    const assigned=enabled.has(override)?override:FUND_APP_IDS.has(app.id)&&enabled.has("area-5")?"area-5":SAVING_PLAN_APP_IDS.has(app.id)?"area-1":RECRUITMENT_APP_IDS.has(app.id)?"area-7":official?.areaId;
     return assigned===id;
   }).sort((a,b)=>{
     const rank=app=>homepagePreference.officialOverrides[app.id]?.order??officialHomepageDefault.items.find(card=>card.moduleKey===app.id||card.id===app.id)?.order??app.order??0;

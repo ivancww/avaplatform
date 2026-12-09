@@ -5,7 +5,7 @@
   const SESSION_KEY = "ava:platform:admin-session";
   const SESSION_MAX_AGE_MS = 30 * 60 * 1000;
   const BROWSER_CONTEXT_PREFIX = "ava-admin-session-v1:";
-  const BROWSER_CONTEXT_APP_IDS = new Set(["medical", "5pay", "critical-illness"]);
+  const BROWSER_CONTEXT_APP_IDS = new Set(["medical", "5pay", "critical-illness", "mpf"]);
 
   function sessionToken(storage = global.sessionStorage) {
     try { return storage.getItem(SESSION_KEY) || ""; } catch (_) { return ""; }

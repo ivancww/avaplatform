@@ -40,6 +40,7 @@ const fetchImpl = async (_url, options) => {
     const registration = html.match(new RegExp(`Object\\.freeze\\(\\{id:"${id}"[^\\n]+`))[0];
     assert.match(registration, /capabilities:Object\.freeze\(\{frontend:true,user:true,admin:true\}\)/);
   }
+  assert.match(fs.readFileSync("ava-admin-auth.js", "utf8"), /BROWSER_CONTEXT_APP_IDS = new Set\(\[[^\]]*"mpf"/);
   assert.doesNotMatch(fs.readFileSync("ava-admin-auth.js", "utf8"), /localStorage|indexedDB/, "Admin session must not be persisted in permanent User storage");
   assert.match(html, /AVAAdminAuth\.launchAdminApp/);
   assert.match(contract, /Every Official-data write requires both/);
