@@ -10,7 +10,7 @@ assert.ok(start >= 0 && end > start, "canonical app registry exists");
 const registrySource = html.slice(start + "const MODULE_REGISTRY=Object.freeze(".length, end + 1);
 const registry = vm.runInNewContext(registrySource);
 const byId = new Map(registry.map(module => [module.id, module]));
-assert.equal(registry.filter(module=>module.enabled&&module.visible).length, 9);
+assert.equal(registry.filter(module=>module.enabled&&module.visible).length, 10);
 assert.equal(new Set(registry.map(module => module.id)).size, registry.length);
 
 const everbliss = byId.get("everbliss");
