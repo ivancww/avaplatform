@@ -56,7 +56,7 @@ function moveFavorite(id,delta){const visible=favoriteIds(),from=visible.indexOf
 function workspaceButton(label,action,cls="secondary-button"){const button=document.createElement("button");button.type="button";button.className=cls;button.textContent=label;button.onclick=event=>{event.stopPropagation();action()};return button}
 function scrollWorkspace(id){document.getElementById(id)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});closeSidebar()}
 function workspaceAppCard(module,{favorite=false}={}){
-  const presentation=homepageState().official.find(card=>card.id===module.id);
+  const presentation=homepageState().official.find(card=>card.id===module.id)||BUNDLED_HOMEPAGE_DEFAULT.items.find(card=>card.id===module.id);
   const card=createModuleCard(module,false,presentation);card.classList.add("workspace-app-card");
   if(editMode){
     // The outer card is not an interactive button while it contains controls.
