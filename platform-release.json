@@ -1,6 +1,6 @@
 {
-  "version": "v1.15.9",
+  "version": "v1.15.10",
   "sourceSha": "dcb483e083a5364e07f3b52363c426ec7e42717f",
   "releaseType": "official",
-  "description": "Add MPF browser-bound Admin launch compatibility"
+  "description": "Register Underwriting in the protection folder"
 }
