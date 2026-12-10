@@ -37,3 +37,10 @@ assert.equal(context.folderModules('area-5').filter(app=>app.id==='mpf').length,
 context.homepagePreference.officialOverrides.mpf={areaId:'area-1'};
 assert.equal(context.folderModules('area-1').filter(app=>app.id==='mpf').length,1,'Explicit user placement takes precedence');
 assert.equal(context.folderModules('area-5').some(app=>app.id==='mpf'),false,'Do not duplicate the App across folders');
+
+// The new protection App uses the same user placement override as existing Apps.
+const underwriting={id:'underwriting',order:95};context.registeredModulesForSurface=()=>[...apps,mpf,underwriting];
+assert.equal(context.folderModules('area-4').filter(app=>app.id==='underwriting').length,1);
+context.homepagePreference.officialOverrides.underwriting={areaId:'area-1'};
+assert.equal(context.folderModules('area-1').filter(app=>app.id==='underwriting').length,1);
+assert.equal(context.folderModules('area-4').some(app=>app.id==='underwriting'),false);
